@@ -64,7 +64,7 @@ public class Day1{
      * @return [long] the three values for the lowest occurences multiplied together
      */
     private static long part2(int[][] sortedArray){
-        return sortedArray[0][0] * sortedArray[1][0] * sortedArray[2][0];
+        return (long) sortedArray[0][0] * (long) sortedArray[1][0] * (long) sortedArray[2][0];
     }
 
     /**
