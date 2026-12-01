@@ -1,32 +1,93 @@
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.Scanner;
-
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
-public class Day1{
-    static final boolean TESTING = false;
-    
-    public static void main(String[] args) throws FileNotFoundException{
-        String[] input = new String[0];
+public class Day1{    
+    public static void main(String[] args) throws IOException{
+        String[] testInput = ReadFile.readFile("test.txt");
+        String[] input = ReadFile.readFile("input.txt");
+        
+        long start = System.nanoTime();
+        long test1 = part1(testInput);
+        long test1Time = System.nanoTime() - start;
 
-        if (TESTING){
-            input = ReadFile.readFile("test.txt");
-        }
-        else{
-            input = ReadFile.readFile("input.txt");
-        }
-    
-        System.out.println("Part 1: " + part1(input));
-        System.out.println("Part 2: " + part2(input));
-    
+        start = System.nanoTime();
+        long real1 = part1(input);
+        long real1Time = System.nanoTime() - start;
+
+        start = System.nanoTime();
+        long test2 = part2(testInput);
+        long test2Time = System.nanoTime() - start;
+
+        start = System.nanoTime();
+        long real2 = part2(input);
+        long real2Time = System.nanoTime() - start;
+
+        printOutput(test1, test1Time, 
+            real1, real1Time,
+            test2, test2Time,
+            real2, real2Time);
     }
+
     private static long part1(String[] input){
-        return 0;
+        String[] workingInput = input.clone(); 
+        
+        return 0L;
     }
 
     private static long part2(String[] input){
-        return 0;
+        String[] workingInput = input.clone(); 
+        
+        return 0L;
+    }
+
+    private static void printOutput(long test1, long test1Time,
+        long real1, long real1Time,
+        long test2, long test2Time,
+        long real2, long real2Time){
+        
+        String test1Values = "Test case: "    + test1 + " (took " + ms(test1Time) + ") ";
+        String real1Values = "| Real input: " + real1 + " (took " + ms(real1Time) + ")";
+        
+        String test2Values = "Test case: "    + test2 + " (took " + ms(test2Time) + ") ";
+        String real2Values = "| Real input: " + real2 + " (took " + ms(real2Time) + ")";
+
+        String part1Values = test1Values + real1Values;
+        String part2Values = test2Values + real2Values;
+
+        int lineWidth = Math.max(part1Values.length(), part2Values.length()) + 4;
+
+        String separator = "|" + "-".repeat(lineWidth - 2) + "|";
+
+        System.out.println(separator);
+        System.out.println(pad("Solution", lineWidth));
+        System.out.println(separator);
+
+        System.out.println(pad("Part 1", lineWidth));
+        System.out.println(pad(part1Values, lineWidth));
+        System.out.println(separator);
+
+        System.out.println(pad("Part 2", lineWidth));
+        System.out.println(pad(part2Values, lineWidth));
+        System.out.println(separator);
+    }
+
+    private static String pad(String s, int linelength){
+        String padded = "|";
+        int padding = linelength - s.length() - 2;
+
+        padded += " ".repeat((padding / 2));
+        padded += s;
+        padded += " ".repeat((padding + 1) / 2);
+        padded += "|";
+
+        return padded;
+    }
+
+    private static String ms(long nanos){
+        return String.format("%.3f ms", nanos / 1e6);
     }
 }
 
@@ -36,23 +97,29 @@ class ReadFile{
      * @param fileName [String] the name and location of the file if needed. E.g. "input.txt" or "foo/bar.txt"
      * @return [String[]] returns the contents of the file
      */
-    public static String[] readFile(String fileName) throws FileNotFoundException{
-        File file = new File(fileName);
-        ArrayList<String> fileContents = new ArrayList<String>();
+    public static String[] readFile(String fileName) throws IOException{
+        List<String> rawLines = Files.readAllLines(Path.of(fileName));
+        return cleanInput(rawLines);
+    }
 
-        Scanner scanner = new Scanner(file);
-        
-        while (scanner.hasNextLine()){
-            String line = scanner.nextLine().strip();
-            
-            if(line.isEmpty()){
+    /**
+     * Cleans the input based on how the puzzle gives it. May have to change here, 
+     * for example if the whitespace is important to the input
+     * @param uncleanedInput [List] the raw input list of all of the lines
+     * @return [String[]] the cleaned input ready to be used
+     */
+    private static String[] cleanInput(List<String> uncleanedInput){
+        ArrayList<String> cleanedInput = new ArrayList<String>();
+
+        // Cleaning the input
+        for (int i = 0; i < uncleanedInput.size(); i++){
+            if (uncleanedInput.get(i).isEmpty()){
                 continue;
             }
             
-            fileContents.add(line);
+            cleanedInput.add(uncleanedInput.get(i));
         }
-        scanner.close();
-        
-        return fileContents.toArray(new String[fileContents.size()]);
+
+        return cleanedInput.toArray(new String[0]);
     }
 }
