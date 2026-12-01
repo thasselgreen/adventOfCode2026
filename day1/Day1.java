@@ -157,7 +157,7 @@ class ReadFile{
     private static int[] cleanInput(List<String> uncleanedInput){
         ArrayList<Integer> cleanedInput = new ArrayList<Integer>();
 
-        // Cleaning the input
+        // Cleaning the input and converting to int
         for (int i = 0; i < uncleanedInput.size(); i++){
             if (uncleanedInput.get(i).isEmpty()){
                 continue;
@@ -170,6 +170,12 @@ class ReadFile{
 }
 
 class Sort{
+    /**
+     * To sort the HashMap, I'm converting to a 2d array that can be sorted.
+     * The inner array = {key, value}
+     * @param hashMap
+     * @return [int[][]] the HashMap as an array
+     */
     public static int[][] mapToArray(HashMap<Integer, Integer> hashMap){
         int[][] arr = new int[hashMap.keySet().size()][2];
         int index = 0;
