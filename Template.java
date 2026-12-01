@@ -43,6 +43,17 @@ public class Template{
         return 0L;
     }
 
+    /**
+     * Fancy way of printing the output (looks nice)
+     * @param test1 [long] the result of test 1
+     * @param test1Time [long] how long test 1 took
+     * @param real1 [long] the result of real 1
+     * @param real1Time [long] how long real 1 took
+     * @param test2 [long] the result of test 2
+     * @param test2Time [long] how long test 2 took
+     * @param real2 [long] the result of real 2
+     * @param real2Time [long] how long real 2 took
+     */
     private static void printOutput(long test1, long test1Time,
         long real1, long real1Time,
         long test2, long test2Time,
@@ -74,6 +85,12 @@ public class Template{
         System.out.println(separator);
     }
 
+    /**
+     * Formats the string ready for printing (adds bars and arranges the output)
+     * @param s [String] the string to pad
+     * @param linelength [int] how long the line should be
+     * @return [String] the padded string (e.g. "|   example   |")
+     */
     private static String pad(String s, int linelength){
         String padded = "|";
         int padding = linelength - s.length() - 2;
@@ -86,6 +103,11 @@ public class Template{
         return padded;
     }
 
+    /**
+     * Formats a time in ms
+     * @param nanos [long] the raw time
+     * @return [String] the time in ms
+     */
     private static String ms(long nanos){
         return String.format("%.3f ms", nanos / 1e6);
     }
