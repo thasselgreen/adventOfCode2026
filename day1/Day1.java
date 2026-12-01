@@ -55,7 +55,7 @@ public class Day1{
     private static long part1(int[][] sortedArray){  
         int arrLength = sortedArray.length;
 
-        return sortedArray[arrLength - 1][0] * sortedArray[arrLength - 2][0] * sortedArray[arrLength - 3][0];
+        return (long) sortedArray[arrLength - 1][0] * (long) sortedArray[arrLength - 2][0] * (long) sortedArray[arrLength - 3][0];
     }
 
     /**
