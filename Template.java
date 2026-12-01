@@ -7,7 +7,7 @@ import java.util.ArrayList;
 public class Template{
     static final boolean TESTING = false;
     
-    public static void main(String[] args){
+    public static void main(String[] args) throws FileNotFoundException{
         String[] input = new String[0];
 
         if (TESTING){
@@ -21,11 +21,11 @@ public class Template{
         System.out.println("Part 2: " + part2(input));
     
     }
-    private static int part1(String[] input){
+    private static long part1(String[] input){
         return 0;
     }
 
-    private static int part2(String[] input){
+    private static long part2(String[] input){
         return 0;
     }
 }
@@ -36,24 +36,22 @@ class ReadFile{
      * @param fileName [String] the name and location of the file if needed. E.g. "input.txt" or "foo/bar.txt"
      * @return [String[]] returns the contents of the file
      */
-    public static String[] readFile(String fileName){
+    public static String[] readFile(String fileName) throws FileNotFoundException{
         File file = new File(fileName);
         ArrayList<String> fileContents = new ArrayList<String>();
 
-        try{
-            Scanner scanner = new Scanner(file);
+        Scanner scanner = new Scanner(file);
+        
+        while (scanner.hasNextLine()){
+            String line = scanner.nextLine().strip();
             
-            while (scanner.hasNextLine()){
-                String line = scanner.nextLine().strip();
-                if(line == ""){continue;}
-                fileContents.add(line);
+            if(line.isEmpty()){
+                continue;
             }
-            scanner.close();
+            
+            fileContents.add(line);
         }
-        catch (FileNotFoundException e){
-            System.out.println("Couldn't find file: " + fileName);
-            return new String[0];
-        }
+        scanner.close();
         
         return fileContents.toArray(new String[fileContents.size()]);
     }
