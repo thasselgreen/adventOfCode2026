@@ -5,7 +5,7 @@ Merry Christmas! This year, I will be doing most of Advent of Code in Java!
 | ***Day*** | ***Part 1*** | ***Part 2*** |
 |:---------:|:------------:|:------------:|
 |   Day 1   |   $${\color{green}Solved!}$$   |   $${\color{green}Solved!}$$   |
-|   Day 2   |   $${\color{red}Unsolved}$$   |   $${\color{red}Unsolved}$$   |
+|   Day 2   |   $${\color{green}Solved}$$   |   $${\color{green}Solved}$$   |
 |   Day 3   |   $${\color{orange}Unreleased}$$   |   $${\color{orange}Unreleased}$$   |
 |   Day 4   |   $${\color{orange}Unreleased}$$   |   $${\color{orange}Unreleased}$$   |
 |   Day 5   |   $${\color{orange}Unreleased}$$   |   $${\color{orange}Unreleased}$$   |
