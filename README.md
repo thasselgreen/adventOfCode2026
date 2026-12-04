@@ -6,8 +6,8 @@ Merry Christmas! This year, I will be doing most of Advent of Code in Java!
 |:---------:|:------------:|:------------:|
 |   Day 1   |   $${\color{green}Solved!}$$   |   $${\color{green}Solved!}$$   |
 |   Day 2   |   $${\color{green}Solved}$$   |   $${\color{green}Solved}$$   |
-|   Day 3   |   $${\color{orange}Unreleased}$$   |   $${\color{orange}Unreleased}$$   |
-|   Day 4   |   $${\color{orange}Unreleased}$$   |   $${\color{orange}Unreleased}$$   |
+|   Day 3   |   $${\color{green}Solved}$$   |   $${\color{green}Solved}$$   |
+|   Day 4   |   $${\color{red}Unsolved}$$   |   $${\color{red}Unsolved}$$   |
 |   Day 5   |   $${\color{orange}Unreleased}$$   |   $${\color{orange}Unreleased}$$   |
 |   Day 6   |   $${\color{orange}Unreleased}$$   |   $${\color{orange}Unreleased}$$   |
 |   Day 7   |   $${\color{orange}Unreleased}$$   |   $${\color{orange}Unreleased}$$   |
@@ -16,3 +16,4 @@ Merry Christmas! This year, I will be doing most of Advent of Code in Java!
 |   Day 10  |   $${\color{orange}Unreleased}$$   |   $${\color{orange}Unreleased}$$   |
 |   Day 11  |   $${\color{orange}Unreleased}$$   |   $${\color{orange}Unreleased}$$   |
 |   Day 12  |   $${\color{orange}Unreleased}$$   |   $${\color{orange}Unreleased}$$   |
+
