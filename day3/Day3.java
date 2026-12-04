@@ -67,7 +67,6 @@ public class Day3{
     }
 
     private static long part2(String[][] input){
-        int runs = 0;
         ArrayList<int[]> treeCordsList = new ArrayList<int[]>();
         int count = 0;
 
