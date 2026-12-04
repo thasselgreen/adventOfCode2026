@@ -4,11 +4,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
-import java.util.HashSet;
+
+// I'm not proud of it but it runs (albeit slowly)
 
 public class Day3{    
     public static void main(String[] args) throws IOException{
@@ -108,8 +105,6 @@ public class Day3{
                     }
 
                     for(int l = k + 1; l < n; l++){
-                        runs++;
-                        System.out.println(String.valueOf(runs).length() + ": " + runs);
                         int[] corner4 = treeCords[l];
                         if (corner4[0] == corner1[0]){continue;}
                         
